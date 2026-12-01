@@ -228,7 +228,7 @@ function askGoogle(msg){if(document.getElementById("kOv"))return;var o=document.
   document.body.appendChild(o);
   if(msg)document.getElementById("kEr").textContent=msg;
   document.getElementById("kBt").onclick=function(){
-    try{firebase.auth().signInWithRedirect(new firebase.auth.GoogleAuthProvider())}catch(e){document.getElementById("kEr").textContent="مشكلة في تسجيل الدخول. جرب تاني."}
+    try{firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).then(function(r){return r.user.getIdToken().then(function(t){setTok(t);location.reload()})}).catch(function(e){document.getElementById("kEr").textContent="مشكلة في تسجيل الدخول ("+((e&&e.code)||"")+"). جرب تاني."})}catch(e){document.getElementById("kEr").textContent="مشكلة في تسجيل الدخول. جرب تاني."}
   }}
 function post(b){b.tok=getTok();return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify(b)}).then(function(r){return r.json()}).then(function(j){if(j&&j.err==="unauthorized"){try{localStorage.removeItem("nq_k")}catch(e){}toast("الجلسة انتهت");setTok("");askGoogle("سجّل دخول تاني بحساب نقزة.")}return j}).catch(function(){})}
 var rides=[
