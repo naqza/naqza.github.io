@@ -254,7 +254,7 @@ h3{font-size:16px;font-weight:700}
     <div class="gap" style="margin-top:22px">
       <div class="card row sp"><div class="row"><svg style="width:20px;height:20px;stroke:var(--y);fill:none;stroke-width:2"><use href="#cash"/></svg><div><b style="font-size:14px">كاش</b><div class="xs">ادفع للكابتن بعد الرحلة</div></div></div><span class="xs">مفيش غير كاش في المعاينة</span></div>
       <div class="card row sp"><div class="row"><svg style="width:20px;height:20px;stroke:var(--y);fill:none;stroke-width:2"><use href="#helmet"/></svg><div><b style="font-size:14px">الكابتن بيوفرلك خوذة</b><div class="xs">خوذة معقّمة في كل رحلة</div></div></div></div>
-      <div class="card" id="rgBox"><b style="font-size:14px">أنا:</b><div class="row" style="gap:8px;margin:8px 0"><button class="btn opt" id="rgM" style="flex:1">👨 راكب</button><button class="btn opt" id="rgF" style="flex:1">👩 راكبة</button></div><b style="font-size:14px">المركبة:</b><div class="row" style="gap:8px;margin:8px 0"><button class="btn opt on" id="vS" style="flex:1">🛵 سكوتر</button><button class="btn opt" id="vC" style="flex:1">🚗 عربية</button></div><div class="xs" id="rgNote"></div></div>
+      <div class="card" id="rgBox"><b style="font-size:14px">أنا:</b><div class="row" style="gap:8px;margin:8px 0"><button class="btn opt" id="rgM" style="flex:1">👨 راكب</button><button class="btn opt" id="rgF" style="flex:1">👩 راكبة</button></div><b style="font-size:14px">المركبة:</b><div class="row" style="gap:8px;margin:8px 0"><button class="btn opt on" id="vS" style="flex:1">🛵 سكوتر</button><button class="btn opt" id="vC" style="flex:1">🚗 عربية</button></div><b style="font-size:14px">الكابتن:</b><div class="row" style="gap:8px;margin:8px 0"><button class="btn opt" id="cpM" style="flex:1">👨 راجل</button><button class="btn opt" id="cpF" style="flex:1">👩 كابتنة</button></div><div class="xs" id="rgNote"></div></div>
       <div class="card row sp" style="cursor:pointer" id="policyBtn"><div class="row"><svg style="width:20px;height:20px;stroke:var(--t2);fill:none;stroke-width:2"><use href="#time"/></svg><div><b style="font-size:14px">سياسة الإلغاء</b></div></div><svg style="width:16px;height:16px;stroke:var(--t3);fill:none;stroke-width:2"><use href="#back"/></svg></div>
     </div>
   </div>
@@ -297,7 +297,7 @@ h3{font-size:16px;font-weight:700}
     <div class="row sp"><div><h2>الكابتن في الطريق إليك</h2><div class="sm" id="etaTxt">يوصل خلال <b style="color:var(--y)">3 دقايق</b></div></div><div style="text-align:center"><div style="font-size:26px;font-weight:800;color:var(--y)" id="etaNum">3</div><div class="xs">دقيقة</div></div></div>
     <div class="card" style="margin-top:14px">
       <div class="row"><div class="av"><svg><use href="#pers"/></svg></div>
-        <div style="flex:1"><div class="row" style="gap:8px"><b style="font-size:16px">أحمد</b><span class="xs">★ 4.9 · 1,240 رحلة</span></div><div class="sm" style="margin-top:2px">هوندا · أسود · رخصة موتوسيكل سارية</div></div>
+        <div style="flex:1"><div class="row" style="gap:8px"><b style="font-size:16px" id="capName">أحمد</b><span class="xs">★ 4.9 · 1,240 رحلة</span></div><div class="sm" style="margin-top:2px" id="capVeh">هوندا · أسود · رخصة موتوسيكل سارية</div></div>
         <span class="plate">أ ب ج 1234</span>
       </div>
       <div class="ln" style="margin:12px 0"></div>
@@ -632,18 +632,17 @@ $("#policyBtn").addEventListener("click",function(){
   dialog('<h3 style="margin-bottom:10px">سياسة الإلغاء</h3><div class="gap"><p class="sm">إلغاء مجاني قبل ما الكابتن يوصل مكان الركوب.</p><p class="sm">بعد وصول الكابتن، الإلغاء المتكرر بيأثر على تقييم الحساب.</p><p class="sm">لو الكابتن اتأخر أكتر من 5 دقايق عن الوقت المتوقع، تقدر تلغي بدون أي أثر.</p></div><button class="btn" style="margin-top:16px" data-close>تمام</button>');
 });
 
-function rgNote(){var n=$("#rgNote");if(!state.rg){n.textContent="اختار راكب أو راكبة. اختيارك مش بيتحقق منه.";return}
-  if(state.veh==="car")n.textContent=state.rg==="female"?"عربية: ممكن كابتن ولد أو كابتنة. اختيارك مش بيتحقق منه.":"عربية: كابتن ولد. اختيارك مش بيتحقق منه.";
-  else n.textContent=state.rg==="female"?"سكوتر: كابتنة بس. اختيارك مش بيتحقق منه.":"سكوتر: كابتن ولد بس. اختيارك مش بيتحقق منه."}
-function mark(ids,on){ids.forEach(function(q){$("#"+q).classList.toggle("on",q===on)})}
-[["M","male"],["F","female"]].forEach(function(p){$("#rg"+p[0]).addEventListener("click",function(){state.rg=p[1];mark(["rgM","rgF"],"rg"+p[0]);rgNote()})});
-state.veh="scooter";[["S","scooter"],["C","car"]].forEach(function(p){$("#v"+p[0]).addEventListener("click",function(){state.veh=p[1];mark(["vS","vC"],"v"+p[0]);rgNote()})});rgNote();
+function rgNote(){var n=$("#rgNote");if(!state.rg){n.textContent="اختار راكب أو راكبة. الجنس معلن ومش بيتحقق منه.";return}
+  n.textContent=state.rg==="female"?"راكبة = كابتنة دايماً (سكوتر أو عربية). الجنس معلن ومش بيتحقق منه.":"راكب = كابتن راجل دايماً (سكوتر أو عربية). الجنس معلن ومش بيتحقق منه."}
+  function mark(ids,on){ids.forEach(function(q){$("#"+q).classList.toggle("on",q===on)})}
+[["M","male"],["F","female"]].forEach(function(p){$("#rg"+p[0]).addEventListener("click",function(){state.rg=p[1];state.cp=p[1];mark(["rgM","rgF"],"rg"+p[0]);mark(["cpM","cpF"],"cp"+p[0]);rgNote()})});
+state.veh="scooter";[["S","scooter"],["C","car"]].forEach(function(p){$("#v"+p[0]).addEventListener("click",function(){state.veh=p[1];mark(["vS","vC"],"v"+p[0]);rgNote()})});state.cp="";[["M","male"],["F","female"]].forEach(function(p){var el=$("#cp"+p[0]);if(el)el.addEventListener("click",function(){if(state.rg&&p[1]!==state.rg){toast("الكابتن لازم يكون نفس جنس الراكب");state.cp=state.rg}else{state.cp=p[1]}mark(["cpM","cpF"],state.cp==="male"?"cpM":state.cp==="female"?"cpF":"");rgNote()})});rgNote();
 /* ---------- request / search ---------- */
 var searchStart=0,searchT;
 $("#requestBtn").addEventListener("click",function(){
   var d=state.dest;if(!d){toast("اختار وجهتك الأول");return}
   if(!state.rg){toast("اختار راكب أو راكبة الأول");return}
-  try{fetch(API,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({a:"ride",phone:state.phone,from:fromText(),to:d.n,fare:d.fare,rg:state.rg,vehicle:state.veh})}).catch(function(){})}catch(e){}
+  try{fetch(API,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({a:"ride",phone:state.phone,from:fromText(),to:d.n,fare:d.fare,rg:state.rg,vehicle:state.veh,cp:state.cp})}).catch(function(){})}catch(e){}
   $("#searchTo").textContent=d.n;$("#searchFare").textContent=d.fare+" جنيه";
   show("s-search");searchStart=Date.now();clearInterval(searchT);
   searchT=setInterval(function(){
@@ -660,7 +659,7 @@ $("#cancelSearch").addEventListener("click",function(){
 var etaT,capAnim;
 function foundCaptain(){
   clearInterval(searchT);
-  var d=state.dest;
+  var d=state.dest;   var capG=state.rg==="female"?"female":"male";   state.capG=capG;state.capName=capG==="female"?"مونا":"أحمد";   var nm=$("#capName");if(nm)nm.textContent=state.capName;   var cv=$("#capVeh");if(cv)cv.textContent=state.veh==="car"?"هيونداي فيرنا · أسود · رخصة سارية":(capG==="female"?"هوندا · أحمر · رخصة موتوسيكل سارية":"هوندا · أسود · رخصة موتوسيكل سارية");
   $("#tripTo").textContent=d.n;$("#tripFare").textContent=d.fare+" جنيه";
   var code=String(Math.floor(1000+Math.random()*9000));
   $("#codeBox").innerHTML=code.split("").map(function(c){return '<span style="width:30px;height:38px;border-radius:9px;background:var(--s3);display:grid;place-items:center;font-size:18px;font-weight:800;color:var(--y)">'+c+'</span>'}).join("");
@@ -737,7 +736,7 @@ function saveRide(){
   try{localStorage.setItem("naqza_rides",JSON.stringify(state.rides))}catch(e){}
 }
 $("#sendRate").addEventListener("click",function(){
-  if(state.stars>0){try{fetch(API,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({a:"rate",captain:"أحمد (كابتن تجريبي)",stars:state.stars,tags:state.tags.join("، "),comment:($("#comment").value||"").slice(0,300),phone:state.phone})}).catch(function(){})}catch(e){}}
+  if(state.stars>0){try{fetch(API,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({a:"rate",captain:(state.capName||"أحمد")+(state.capG==="female"?" (كابتنة تجريبية)":" (كابتن تجريبي)"),stars:state.stars,tags:state.tags.join("، "),comment:($("#comment").value||"").slice(0,300),phone:state.phone})}).catch(function(){})}catch(e){}}
   saveRide();show("s-home");toast("شكراً! تقييمك اتسجل");});
 $("#skipRate").addEventListener("click",function(){saveRide();show("s-home");});
 
