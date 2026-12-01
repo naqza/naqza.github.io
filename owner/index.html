@@ -80,6 +80,8 @@ h3{font-size:14px;font-weight:700}
 @keyframes pl{0%{box-shadow:0 0 0 0 rgba(61,220,132,.55)}70%{box-shadow:0 0 0 7px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
 .empty{text-align:center;color:var(--t3);font-size:12px;padding:22px 0}
 </style>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -210,7 +212,10 @@ h3{font-size:14px;font-weight:700}
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 
 var VER="v2026-12-01.3";var API="https://script.google.com/macros/s/AKfycbzcPOmvpNeV2InLhzSXJOxiRsAgNDZghNawE5pliUahmfqoMqgv-QjYOB5XtRfSVEjD/exec";
-function getKey(){try{return localStorage.getItem("nq_k")||""}catch(e){return ""}}
+var FBCFG={apiKey:"AIzaSyBNLO4QAbLsNX4GpUC6YNA5j3Mn3AtgrVY",authDomain:"naqza-97a83.firebaseapp.com",projectId:"naqza-97a83",appId:"1:714058925823:web:1637b1b115eb0dc783eeca"};
+function getTok(){try{return localStorage.getItem("nq_tok")||""}catch(e){return ""}}
+function setTok(t){try{t?localStorage.setItem("nq_tok",t):localStorage.removeItem("nq_tok")}catch(e){}}
+function getKey(){return getTok()}
 /* strip invisible junk (spaces, newlines, RTL/LTR marks, NBSP, BOM) that sneaks in on a copy/paste */
 function normKey(v){return String(v==null?"":v).replace(/[\s\u00a0\u200b-\u200f\u202a-\u202e\ufeff]/g,"")}
 function openReview(c){if(document.getElementById("rvOv"))return;var o=document.createElement("div");o.id="rvOv";o.style.cssText="position:fixed;inset:0;background:#000c;z-index:98;display:flex;align-items:center;justify-content:center;padding:20px";
@@ -218,21 +223,14 @@ function openReview(c){if(document.getElementById("rvOv"))return;var o=document.
   document.body.appendChild(o);document.getElementById("rvNo").onclick=function(){o.remove()};
   document.getElementById("rvOk").onclick=function(){var a=document.getElementById("rvId").value,l=document.getElementById("rvLi").value;if(!a||!l){document.getElementById("rvEr").textContent="اكتب التاريخين";return}
     post({a:"review",id:c.id,idExp:a,licExp:l}).then(function(j){if(j&&j.ok){c.state="online";c.rating=5;o.remove();renderCaps();toast("اتوافق على "+c.name)}else document.getElementById("rvEr").textContent="مرفوض: "+((j&&j.err)==="docs_expired"?"مستند منتهي أو تاريخ غلط":((j&&j.err)||"خطأ"))})}}
-function askKey(msg){if(document.getElementById("kOv"))return;var o=document.createElement("div");o.id="kOv";o.style.cssText="position:fixed;inset:0;background:#0B0B0Cf2;z-index:99;display:flex;align-items:center;justify-content:center;padding:20px";
-  o.innerHTML='<div style="background:#18181a;border-radius:16px;padding:20px;max-width:340px;width:100%;color:#fff;font-family:inherit;text-align:right"><b>مفتاح المالك</b><div style="font-size:12px;opacity:.7;margin:6px 0 10px">مرة واحدة بس على الجهاز ده. بنتأكد من المفتاح قبل ما ندخلك.</div><input id="kIn" type="password" autocomplete="off" style="width:100%;padding:12px;border-radius:10px;border:1px solid #444;background:#0B0B0C;color:#fff"><div id="kEr" style="color:#ff6b6b;font-size:12px;min-height:16px;margin-top:8px"></div><button id="kBt" style="width:100%;padding:12px;border:0;border-radius:10px;background:#FFC60A;font-weight:700">دخول</button></div>';
+function askGoogle(msg){if(document.getElementById("kOv"))return;var o=document.createElement("div");o.id="kOv";o.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.8);display:grid;place-items:center;z-index:70;padding:20px";
+  o.innerHTML='<div style="background:#18181a;border-radius:16px;padding:20px;max-width:340px;width:100%;color:#fff;font-family:inherit;text-align:right"><b>دخول المالك</b><p id="kEr" style="color:#ffb0b0;font-size:12px;min-height:16px;margin:8px 0"></p><p style="font-size:12.5px;color:#B4B4BE;margin-bottom:12px">سجّل دخول بحساب جوجل المصرّح له (naqzapilot@gmail.com)</p><button id="kBt" class="btn" style="width:100%">دخول بحساب جوجل</button></div>';
   document.body.appendChild(o);
   if(msg)document.getElementById("kEr").textContent=msg;
-  var bt=document.getElementById("kBt"),er=document.getElementById("kEr");
   document.getElementById("kBt").onclick=function(){
-    var v=normKey(document.getElementById("kIn").value);
-    if(!v){er.textContent="اكتب المفتاح الأول";return}
-    bt.disabled=true;bt.textContent="بنتأكد...";er.textContent="";
-    fetch(API,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({a:"list",k:v})}).then(function(r){return r.json()}).then(function(j){
-      if(j&&j.ok){try{localStorage.setItem("nq_k",v)}catch(e){}o.remove();var db=document.getElementById("demoB");if(db)db.remove();loadLive()}
-      else{er.textContent="المفتاح مرفوض. راجع إنك نسخته كامل من غير مسافات أو حروف زيادة.";bt.disabled=false;bt.textContent="دخول"}
-    }).catch(function(){er.textContent="مشكلة اتصال. جرب تاني بعد شوية.";bt.disabled=false;bt.textContent="دخول"});
+    try{firebase.auth().signInWithRedirect(new firebase.auth.GoogleAuthProvider())}catch(e){document.getElementById("kEr").textContent="مشكلة في تسجيل الدخول. جرب تاني."}
   }}
-function post(b){b.k=getKey();return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify(b)}).then(function(r){return r.json()}).then(function(j){if(j&&j.err==="unauthorized"){try{localStorage.removeItem("nq_k")}catch(e){}toast("المفتاح مرفوض");askKey("المفتاح المحفوظ مرفوض. اكتبه تاني.")}return j}).catch(function(){})}
+function post(b){b.tok=getTok();return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify(b)}).then(function(r){return r.json()}).then(function(j){if(j&&j.err==="unauthorized"){try{localStorage.removeItem("nq_k")}catch(e){}toast("الجلسة انتهت");setTok("");askGoogle("سجّل دخول تاني بحساب نقزة.")}return j}).catch(function(){})}
 var rides=[
   {cap:"أحمد",area:"ميدان التحرير ← محطة مترو المعادي",st:"في الرحلة",min:7,fare:74},
   {cap:"مصطفى",area:"المهندسين ← الزمالك",st:"رايح للعميل",min:2,fare:56},
@@ -424,8 +422,8 @@ renderRides();renderReqs();renderCaps();renderEarn();renderReps();
 var demoReqs=reqs.slice(),demoCaps=caps.slice();
 function demoBadge(){if(document.getElementById("demoB"))return;var b=document.createElement("button");b.id="demoB";
   b.style.cssText="position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:60;background:#FFC60A;color:#0B0B0C;border:0;border-radius:20px;padding:6px 14px;font-size:11.5px;font-weight:700;max-width:92vw";
-  b.textContent="بيانات تجريبية بس · دوس لربط البيانات الحقيقية (بمفتاح)";
-  b.onclick=function(){askKey()};document.body.appendChild(b)}
+  b.textContent="بيانات تجريبية بس · دوس لتسجيل دخول المالك";
+  b.onclick=function(){askGoogle()};document.body.appendChild(b)}
 function loadLive(){
   if(!getKey()){demoBadge();return}
   post({a:"list"}).then(function(j){
@@ -438,7 +436,14 @@ function loadLive(){
     var el=document.getElementById("liveNote");if(el)el.textContent=lr.length+" طلب حقيقي · "+lc.length+" كابتن حقيقي";
   }).catch(function(){});
 }
-loadLive();setInterval(loadLive,20000);
+try{
+  firebase.initializeApp(FBCFG);
+  firebase.auth().getRedirectResult().then(function(r){
+    if(r&&r.user)return r.user.getIdToken().then(setTok);
+  }).then(function(){loadLive()}).catch(function(){loadLive()});
+  firebase.auth().onAuthStateChanged(function(u){if(u){u.getIdToken().then(function(t){setTok(t);loadLive()})}});
+}catch(e){}
+loadLive();setInterval(function(){var u=(window.firebase&&firebase.auth&&firebase.auth().currentUser);if(u){u.getIdToken(true).then(setTok)}loadLive()},20000);
 
 
 /* preview hook for screenshots */
