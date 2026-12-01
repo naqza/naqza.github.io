@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B0B0C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NAQZA">
+<title>نقزة — NAQZA</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='28' fill='%230B0B0C'/%3E%3Cg transform='translate(60 60) skewX(-8) translate(-60 -60)'%3E%3Cpath d='M32 50V62A30 30 0 0 0 92 62V30' fill='none' stroke='%23FFC60A' stroke-width='14' stroke-linecap='round'/%3E%3Ccircle cx='66' cy='26' r='11' fill='%23FFC60A'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+:root{--bg:#0B0B0C;--s1:#161618;--s2:#202024;--s3:#2B2B31;--dv:#3A3A42;--ol:#74747F;--t2:#B4B4BE;--t3:#8A8A96;--y:#FFC60A;--sos:#C81E28;--ok:#3DDC84}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:#050506;color:#fff;font-family:system-ui,"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow:hidden}
+.app{position:relative;max-width:430px;margin:0 auto;height:100dvh;background:var(--bg);overflow:hidden;box-shadow:0 0 80px rgba(0,0,0,.8)}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg);opacity:0;visibility:hidden;transform:translateX(-4%);transition:opacity .22s ease,transform .28s ease,visibility .28s;z-index:1}
+.scr.on{opacity:1;visibility:visible;transform:none;z-index:5}
+.notrans .scr{transition:none!important}
+.scr.dark{background:radial-gradient(90% 45% at 50% 0,#17140a,#050506 70%)}
+.pad{padding:max(18px,env(safe-area-inset-top)) 20px 22px}
+.top{display:flex;align-items:center;gap:12px;padding:max(14px,env(safe-area-inset-top)) 16px 8px;min-height:56px}
+.top h2{font-size:17px;font-weight:800}
+.ico{width:40px;height:40px;border-radius:13px;background:var(--s2);border:1px solid var(--dv);display:grid;place-items:center;flex:none;cursor:pointer}
+.ico svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.body{flex:1;overflow-y:auto;padding:0 20px 20px;-webkit-overflow-scrolling:touch}
+.foot{padding:12px 20px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(11,11,12,0),var(--bg) 40%)}
+h1{font-size:26px;font-weight:800;line-height:1.3}
+h2{font-size:20px;font-weight:800}
+h3{font-size:16px;font-weight:700}
+.sm{font-size:12.5px;color:var(--t2)}
+.xs{font-size:11.5px;color:var(--t3)}
+.row{display:flex;align-items:center;gap:10px}
+.sp{justify-content:space-between}
+.gap>*+*{margin-top:10px}
+.btn{height:54px;border-radius:16px;background:var(--y);color:#0B0B0C;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 10px 26px rgba(255,198,10,.22);border:0;width:100%;cursor:pointer;font-family:inherit}
+.btn:active{transform:scale(.99)}
+.btn.s{background:var(--s2);color:#fff;box-shadow:none;border:1px solid var(--dv)}
+.btn.o{background:transparent;color:#fff;border:1.5px solid var(--ol);box-shadow:none}
+.btn[disabled]{opacity:.45;box-shadow:none}
+.fld{display:flex;align-items:center;gap:12px;background:var(--s2);border:1.5px solid var(--ol);border-radius:14px;height:56px;padding:0 14px}
+.fld:focus-within{border-color:var(--y)}
+.fld input{background:none;border:0;outline:0;color:#fff;font-size:16px;font-weight:600;width:100%;font-family:inherit}
+.fld input::placeholder{color:var(--t3);font-weight:500}
+.fld small{display:block;font-size:11px;color:var(--t3);line-height:1.2}
+.fld span{font-size:14px;font-weight:600;line-height:1.3}
+.dp{width:12px;height:12px;border-radius:50%;background:var(--y);box-shadow:0 0 0 4px rgba(255,198,10,.22);flex:none}
+.dd{width:12px;height:12px;border-radius:3px;background:#fff;flex:none}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--s2);border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:600;border:1px solid var(--dv);cursor:pointer}
+.chip.on{background:rgba(255,198,10,.14);border-color:var(--y);color:var(--y)}
+.chip.y{background:var(--y);color:#0B0B0C;border-color:var(--y);font-weight:800}
+.card{background:var(--s2);border-radius:18px;padding:14px 16px;border:1px solid var(--dv)}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.tiny{font-size:10.5px;font-weight:800;color:var(--y);letter-spacing:.06em}
+.mapwrap{position:absolute;inset:0;overflow:hidden}
+.mapwrap svg.mp{position:absolute;left:0;top:0;width:100%;height:100%}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,#1a1a1d,var(--s1));border-radius:26px 26px 0 0;border-top:1px solid var(--dv);padding:10px 18px calc(18px + env(safe-area-inset-bottom));z-index:4;box-shadow:0 -14px 40px rgba(0,0,0,.55);max-height:82%;overflow-y:auto}
+.hd{width:38px;height:4px;border-radius:2px;background:var(--dv);margin:0 auto 12px}
+.sosbtn{position:absolute;z-index:6;top:max(14px,env(safe-area-inset-top));inset-inline-end:14px;height:42px;padding:0 15px;border-radius:999px;background:var(--sos);display:flex;align-items:center;gap:6px;font-weight:800;font-size:13px;box-shadow:0 6px 20px rgba(200,30,40,.45);border:0;color:#fff;cursor:pointer;font-family:inherit}
+.av{width:56px;height:56px;border-radius:50%;background:linear-gradient(145deg,#34343b,#202024);border:2px solid var(--y);display:grid;place-items:center;flex:none}
+.av svg{width:34px;height:34px;fill:#6b6b76}
+.plate{display:inline-block;background:#fff;color:#0B0B0C;font-weight:800;font-size:13px;border-radius:7px;padding:2px 10px;box-shadow:0 0 0 2px #0B0B0C,0 0 0 3.5px #fff;direction:ltr}
+.act{flex:1;height:56px;border-radius:14px;background:var(--s2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;border:1px solid var(--dv);color:#fff;cursor:pointer;font-family:inherit}
+.act svg{width:19px;height:19px;stroke:var(--y);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.otp{display:flex;gap:8px;direction:ltr;justify-content:center}
+.otp input{width:46px;height:56px;border-radius:13px;background:var(--s2);border:1.5px solid var(--ol);color:#fff;font-size:24px;font-weight:800;text-align:center;outline:0;font-family:inherit}
+.otp input:focus{border-color:var(--y)}
+.otp input.f{border-color:var(--y)}
+.radar{width:190px;height:190px;position:relative;margin:6px auto}
+.radar i{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,198,10,.5);animation:rg 2.6s ease-out infinite}
+.radar i:nth-child(2){animation-delay:.85s}
+.radar i:nth-child(3){animation-delay:1.7s}
+.radar b{position:absolute;inset:50% auto auto 50%;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;background:rgba(255,198,10,.14);display:grid;place-items:center}
+@keyframes rg{from{transform:scale(.35);opacity:.85}to{transform:scale(1);opacity:0}}
+.tmr{font-size:13px;color:var(--t3);font-weight:700;direction:ltr}
+.stars{display:flex;gap:10px;justify-content:center;direction:ltr;margin:6px 0}
+.stars svg{width:38px;height:38px;fill:var(--s3);cursor:pointer;transition:fill .15s,transform .15s}
+.stars svg.on{fill:var(--y);transform:scale(1.05)}
+.dots{display:flex;gap:6px;justify-content:center}
+.dots i{width:7px;height:7px;border-radius:4px;background:var(--dv)}
+.dots i.on{width:22px;background:var(--y)}
+.toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#26262c;border:1px solid var(--dv);color:#fff;padding:11px 18px;border-radius:14px;font-size:13px;font-weight:600;z-index:99;opacity:0;transition:.25s;pointer-events:none;max-width:88%;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.ov{position:absolute;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(3px);z-index:8;opacity:0;visibility:hidden;transition:.2s}
+.ov.on{opacity:1;visibility:visible}
+.dlg{position:absolute;left:14px;right:14px;top:50%;transform:translateY(-50%);background:var(--s1);border:1px solid var(--dv);border-radius:22px;padding:20px;z-index:9;opacity:0;visibility:hidden;transition:.2s}
+.dlg.on{opacity:1;visibility:visible}
+.list{display:flex;flex-direction:column}
+.li{display:flex;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid var(--dv);cursor:pointer}
+.li:last-child{border-bottom:0}
+.li .ic2{width:38px;height:38px;border-radius:12px;background:var(--s2);display:grid;place-items:center;flex:none}
+.li .ic2 svg{width:18px;height:18px;stroke:var(--t2);fill:none;stroke-width:2;stroke-linecap:round}
+.li b{font-size:14.5px;font-weight:700;display:block}
+.li span{font-size:11.5px;color:var(--t3)}
+.ln{height:1px;background:var(--dv)}
+.badge{display:inline-block;background:rgba(255,198,10,.12);border:1px solid rgba(255,198,10,.5);color:var(--y);border-radius:999px;padding:4px 11px;font-size:11px;font-weight:700}
+.kv{display:flex;justify-content:space-between;font-size:13.5px;padding:7px 0}
+.kv b{font-weight:700}
+.mv{animation:mv 2.4s ease-in-out infinite}
+@keyframes mv{0%,100%{opacity:.55}50%{opacity:1}}
+.fare{font-size:42px;font-weight:800;line-height:1.05;letter-spacing:-.01em}
+.tip{background:rgba(255,198,10,.09);border:1px solid rgba(255,198,10,.35);border-radius:14px;padding:11px 13px;font-size:12px;color:#e8d79a;line-height:1.5}
+.pill-lbl{font-size:11px;font-weight:800;color:var(--t3);letter-spacing:.08em;margin:18px 0 8px}
+</style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>.leaflet-container{font-family:inherit}.leaflet-control-attribution{font-size:9px;opacity:.85}.leaflet-control-zoom{margin-top:76px!important}.capdot{width:30px;height:30px;border-radius:50%;background:#FFC60A;border:3px solid #0B0B0C;display:grid;place-items:center;font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,.4)}.pkdot{width:22px;height:22px;border-radius:50%;background:#1a73e8;border:4px solid #fff;box-shadow:0 0 0 6px rgba(26,115,232,.25)}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="logo" viewBox="0 0 120 120"><rect width="120" height="120" rx="28" style="fill:var(--t,#0B0B0C)"/><g transform="translate(60 60) skewX(-8) translate(-60 -60)"><path d="M32 50V62A30 30 0 0 0 92 62V30" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--g,#FFC60A)"/><circle cx="66" cy="26" r="11" style="fill:var(--g,#FFC60A)"/></g></symbol>
+<symbol id="map" viewBox="0 0 300 400"><rect width="300" height="400" fill="#101114"/><path d="M262-10C240 80 288 150 262 230S236 340 258 410" stroke="#0C1A25" stroke-width="40" fill="none"/><g fill="#15171B"><rect x="0" y="75" width="35" height="310" rx="4"/><rect x="48" y="78" width="64" height="64" rx="4"/><rect x="128" y="78" width="64" height="64" rx="4"/><rect x="48" y="158" width="64" height="64" rx="4"/><rect x="128" y="158" width="64" height="64" rx="4"/><rect x="48" y="238" width="64" height="64" rx="4"/><rect x="128" y="238" width="64" height="64" rx="4"/><rect x="48" y="318" width="64" height="64" rx="4"/><rect x="128" y="318" width="64" height="64" rx="4"/></g><path d="M0 70H300M0 150H300M0 230H300M0 310H300M0 390H300M40 0V400M120 0V400M200 0V400" stroke="#1F2127" stroke-width="10" fill="none"/><path d="M0 372L300 132" stroke="#262830" stroke-width="12"/><g fill="#55555F" font-size="8" font-family="system-ui,Tahoma"><text x="52" y="190">وسط البلد</text><text x="206" y="60">كورنيش النيل</text></g></symbol>
+<symbol id="pk" viewBox="-14 -14 28 28"><circle r="12" fill="#fff"/><circle r="9" fill="#FFC60A"/><circle r="3.6" fill="#0B0B0C"/></symbol>
+<symbol id="ds" viewBox="-14 -14 28 28"><rect x="-11" y="-11" width="22" height="22" rx="6" fill="#fff"/><rect x="-4.5" y="-4.5" width="9" height="9" rx="2" fill="#0B0B0C"/></symbol>
+<symbol id="pers" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 22c.8-5 4.2-7.2 8.5-7.2s7.7 2.2 8.5 7.2z"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.8 6.1 6.7.8-5 4.6 1.4 6.6-5.9-3.3-5.9 3.3 1.4-6.6-5-4.6 6.7-.8z"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><path d="M6.6 3h3l1.5 4.2-2.2 1.6a12 12 0 0 0 6.3 6.3l1.6-2.2L21 14.4v3A2.6 2.6 0 0 1 18.4 20C10.4 19.6 4.4 13.6 4 5.6A2.6 2.6 0 0 1 6.6 3z"/></symbol>
+<symbol id="msg" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+<symbol id="share" viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></symbol>
+<symbol id="sos" viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 9v4M12 16v.5"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+<symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="cash" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/></symbol>
+<symbol id="helmet" viewBox="0 0 24 24"><path d="M4 15a8 8 0 0 1 16 0v3h-6"/><path d="M4 15v3h6v-3"/></symbol>
+<symbol id="hist" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c.8-4.4 3.9-6.4 7.5-6.4s6.7 2 7.5 6.4"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2L5 13h6l-1 9 8-11h-6z"/></symbol>
+</svg>
+
+<div class="app" id="app">
+
+<!-- SPLASH -->
+<section class="scr dark on" id="s-splash">
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px">
+    <svg style="width:96px;height:96px" viewBox="0 0 120 120"><use href="#logo"/></svg>
+    <div style="font-size:34px;font-weight:800;letter-spacing:.16em">نقزة</div>
+    <div class="sm">نقزتك.. توصلك أسرع</div>
+  </div>
+  <div style="text-align:center;padding-bottom:calc(30px + env(safe-area-inset-bottom))">
+    <span class="badge">نسخة معاينة · بيانات تجريبية</span>
+  </div>
+</section>
+
+<!-- ONBOARDING -->
+<section class="scr" id="s-onb">
+  <div class="top"><span style="font-weight:800;letter-spacing:.12em">NAQZA</span><button class="chip" id="skipOnb" style="margin-inline-start:auto">تخطي</button></div>
+  <div class="body" style="display:flex;flex-direction:column;justify-content:center;text-align:center;gap:16px" id="onbBody">
+    <div style="width:120px;height:120px;margin:0 auto;border-radius:32px;background:rgba(255,198,10,.1);border:1px solid rgba(255,198,10,.35);display:grid;place-items:center"><svg style="width:56px;height:56px;stroke:var(--y);fill:none;stroke-width:1.8;stroke-linecap:round"><use href="#shield"/></svg></div>
+    <h1 id="onbT">كباتن موثّقون.. وخوذة جاهزة</h1>
+    <p class="sm" id="onbD" style="max-width:300px;margin:0 auto">مستندات كل كابتن بتتراجع قبل ما يشتغل، ومعاه خوذة ليك في كل رحلة.</p>
+  </div>
+  <div class="foot gap">
+    <div class="dots" id="onbDots"><i class="on"></i><i></i><i></i></div>
+    <button class="btn" id="nextOnb">التالي</button>
+  </div>
+</section>
+
+<!-- LOGIN -->
+<section class="scr" id="s-login">
+  <div class="top"><span style="font-weight:800;letter-spacing:.12em">NAQZA</span></div>
+  <div class="body" style="padding-top:16px">
+    <h1>ادخل رقم موبايلك</h1>
+    <p class="sm" style="margin-top:6px">هنبعتلك رمز تأكيد على SMS</p>
+    <div style="margin-top:26px">
+      <div class="pill-lbl">رقم الموبايل</div>
+      <div class="fld">
+        <span class="ltr" style="display:flex;align-items:center;gap:6px;color:var(--t2);font-weight:700">مصر +20</span>
+        <input id="phone" class="ltr" type="tel" inputmode="numeric" placeholder="1X XXXX XXXX" maxlength="11" autocomplete="tel-national">
+      </div>
+      <p class="xs" id="phoneErr" style="color:#ff7b7b;margin-top:8px;display:none">اكتب رقم موبايل مصري صحيح (11 رقم يبدأ بـ 01)</p>
+    </div>
+    <div class="tip" style="margin-top:22px">دي نسخة معاينة: الرمز مش بيتبعت SMS فعلاً، أي 6 أرقام هتعدّي.</div>
+  </div>
+  <div class="foot"><button class="btn" id="sendOtp" disabled>إرسال الرمز</button></div>
+</section>
+
+<!-- OTP -->
+<section class="scr" id="s-otp">
+  <div class="top"><button class="ico" data-back><svg><use href="#back"/></svg></button><h2>تأكيد الرقم</h2></div>
+  <div class="body" style="padding-top:10px;text-align:center">
+    <p class="sm">أدخل الرمز المكوّن من 6 أرقام</p>
+    <p class="sm" style="color:#fff;font-weight:700;margin-top:4px" id="otpTo"></p>
+    <div class="otp" style="margin-top:26px" id="otpBox">
+      <input inputmode="numeric" maxlength="1"><input inputmode="numeric" maxlength="1"><input inputmode="numeric" maxlength="1"><input inputmode="numeric" maxlength="1"><input inputmode="numeric" maxlength="1"><input inputmode="numeric" maxlength="1">
+    </div>
+    <p class="xs" style="margin-top:18px">إعادة الإرسال بعد <span class="ltr tmr" id="resend">00:30</span></p>
+    <button class="chip" id="changeNum" style="margin-top:14px">تغيير الرقم</button>
+  </div>
+  <div class="foot gap">
+    <button class="btn" id="confirmOtp" disabled>تأكيد</button>
+    <p class="xs" style="text-align:center">بالدخول أنت موافق على الشروط وسياسة الخصوصية</p>
+  </div>
+</section>
+
+<!-- HOME -->
+<section class="scr" id="s-home">
+  <div class="mapwrap">
+    <div id="lmap" style="position:absolute;inset:0;background:#e8eaed"></div>
+  </div>
+  <div class="top" style="position:relative;z-index:5;background:linear-gradient(180deg,rgba(11,11,12,.92),rgba(11,11,12,0))">
+    <div style="font-weight:800;letter-spacing:.1em;font-size:15px">NAQZA</div>
+    <button class="chip" id="toProfile" style="margin-inline-start:auto"><svg style="width:15px;height:15px;stroke:var(--y);fill:none;stroke-width:2"><use href="#user"/></svg> حسابي</button>
+  </div>
+  <div style="flex:1"></div>
+  <div class="sheet">
+    <div class="hd"></div>
+    <h2>رايح فين؟</h2>
+    <div class="card" style="margin-top:12px;padding:4px 14px">
+      <div class="row" style="padding:10px 0;border-bottom:1px solid var(--dv)"><span class="dp"></span><div style="flex:1"><small class="xs">من</small><div style="font-size:14px;font-weight:600" id="fromTxt">ميدان التحرير، وسط البلد</div></div></div>
+      <div class="row" style="padding:10px 0;cursor:pointer" id="pickDest"><span class="dd"></span><div style="flex:1"><small class="xs">إلى</small><div style="font-size:14px;font-weight:600;color:var(--t3)">اكتب وجهتك</div></div><svg style="width:18px;height:18px;stroke:var(--t3);fill:none;stroke-width:2"><use href="#search"/></svg></div>
+    </div>
+    <div class="row" style="gap:8px;margin-top:14px;flex-wrap:wrap">
+      <span class="chip on"><svg style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2"><use href="#bolt"/></svg> موتوسيكل</span>
+      <span class="chip"><svg style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2"><use href="#cash"/></svg> كاش</span>
+      <span class="chip">أقرب كابتن 3 دقايق</span>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATION -->
+<section class="scr" id="s-dest">
+  <div class="top"><button class="ico" data-back><svg><use href="#back"/></svg></button><h2>رايح فين؟</h2></div>
+  <div class="body">
+    <div class="fld"><svg style="width:18px;height:18px;stroke:var(--t3);fill:none;stroke-width:2"><use href="#search"/></svg><input id="destSearch" placeholder="ابحث عن مكان أو شارع"></div>
+    <div class="pill-lbl">أماكن قريبة</div>
+    <div class="list" id="destList"></div>
+  </div>
+</section>
+
+<!-- FARE -->
+<section class="scr" id="s-fare">
+  <div class="top"><button class="ico" data-back><svg><use href="#back"/></svg></button><h2>تقدير الأجرة</h2></div>
+  <div class="body">
+    <div class="card">
+      <div class="row sp"><div><div class="xs">المسافة · الوقت</div><div style="font-size:15px;font-weight:700" id="fareMeta">8.4 كم · 18 دقيقة</div></div><span class="badge">تقريبي</span></div>
+      <div class="ln" style="margin:12px 0"></div>
+      <div class="row sp"><span class="sm">أقرب كابتن خلال</span><b>3 دقايق</b></div>
+    </div>
+    <div style="text-align:center;margin:22px 0 6px"><div class="fare" id="fareVal">74 <span style="font-size:20px">جنيه</span></div></div>
+    <p class="xs" style="text-align:center;max-width:280px;margin:0 auto">السعر تقريبي. السعر النهائي بيتحسب من المسافة والوقت الفعليين.</p>
+    <div class="gap" style="margin-top:22px">
+      <div class="card row sp"><div class="row"><svg style="width:20px;height:20px;stroke:var(--y);fill:none;stroke-width:2"><use href="#cash"/></svg><div><b style="font-size:14px">كاش</b><div class="xs">ادفع للكابتن بعد الرحلة</div></div></div><span class="xs">مفيش غير كاش في المعاينة</span></div>
+      <div class="card row sp"><div class="row"><svg style="width:20px;height:20px;stroke:var(--y);fill:none;stroke-width:2"><use href="#helmet"/></svg><div><b style="font-size:14px">الكابتن بيوفرلك خوذة</b><div class="xs">خوذة معقّمة في كل رحلة</div></div></div></div>
+      <div class="card row sp" style="cursor:pointer" id="femBtn"><div class="row"><span style="font-size:20px">👩</span><div><b style="font-size:14px">كابتن بنت</b><div class="xs">رحلتك مع كابتن بنت بس</div></div></div><span class="badge" id="femState">لا</span></div>
+      <div class="card row sp" style="cursor:pointer" id="policyBtn"><div class="row"><svg style="width:20px;height:20px;stroke:var(--t2);fill:none;stroke-width:2"><use href="#time"/></svg><div><b style="font-size:14px">سياسة الإلغاء</b></div></div><svg style="width:16px;height:16px;stroke:var(--t3);fill:none;stroke-width:2"><use href="#back"/></svg></div>
+    </div>
+  </div>
+  <div class="foot"><button class="btn" id="requestBtn">اطلب نقزة الآن</button></div>
+</section>
+
+<!-- SEARCHING -->
+<section class="scr dark" id="s-search">
+  <div class="top" style="justify-content:center"><span class="chip">جاري البحث</span></div>
+  <div class="body" style="display:flex;flex-direction:column;justify-content:center;text-align:center">
+    <div class="radar"><i></i><i></i><i></i><b><svg style="width:30px;height:30px;stroke:var(--y);fill:none;stroke-width:2"><use href="#bolt"/></svg></b></div>
+    <h2>بندوّر على أقرب كابتن…</h2>
+    <p class="sm" style="margin-top:6px">بنبعت طلبك لكباتن حواليك</p>
+    <div class="tmr" id="searchTimer" style="margin-top:12px">00:00</div>
+    <div class="card" style="margin-top:26px;text-align:start">
+      <div class="row" style="padding:4px 0"><span class="dp"></span><span style="font-size:13.5px">ميدان التحرير، وسط البلد</span></div>
+      <div class="row" style="padding:4px 0"><span class="dd"></span><span style="font-size:13.5px" id="searchTo">محطة مترو المعادي</span></div>
+      <div class="ln" style="margin:8px 0"></div>
+      <div class="row sp"><span class="sm">كاش · تقريبي</span><b id="searchFare">74 جنيه</b></div>
+    </div>
+  </div>
+  <div class="foot"><button class="btn o" id="cancelSearch">إلغاء الطلب</button></div>
+</section>
+
+<!-- CAPTAIN -->
+<section class="scr" id="s-cap">
+  <div class="mapwrap">
+    <svg class="mp" viewBox="40 60 220 270" preserveAspectRatio="xMidYMid slice"><use href="#map" width="300" height="400"/>
+      <path id="capPath" d="M196 140 Q170 210 150 268" fill="none" stroke="none"/>
+      <path d="M196 140 Q170 210 150 268" fill="none" stroke="#FFC60A" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 9" opacity=".55"/>
+      <use href="#pk" x="106" y="296" width="28" height="28"/>
+      <g id="capDot"><circle r="13" fill="rgba(255,198,10,.2)"/><circle r="8" fill="#FFC60A" stroke="#0B0B0C" stroke-width="2.5"/></g>
+    </svg>
+  </div>
+  <button class="sosbtn" id="sosBtn"><svg style="width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2"><use href="#sos"/></svg> طوارئ SOS</button>
+  <div class="top" style="position:relative;z-index:5;background:linear-gradient(180deg,rgba(11,11,12,.9),rgba(11,11,12,0))"></div>
+  <div style="flex:1"></div>
+  <div class="sheet">
+    <div class="hd"></div>
+    <div class="row sp"><div><h2>الكابتن في الطريق إليك</h2><div class="sm" id="etaTxt">يوصل خلال <b style="color:var(--y)">3 دقايق</b></div></div><div style="text-align:center"><div style="font-size:26px;font-weight:800;color:var(--y)" id="etaNum">3</div><div class="xs">دقيقة</div></div></div>
+    <div class="card" style="margin-top:14px">
+      <div class="row"><div class="av"><svg><use href="#pers"/></svg></div>
+        <div style="flex:1"><div class="row" style="gap:8px"><b style="font-size:16px">أحمد</b><span class="xs">★ 4.9 · 1,240 رحلة</span></div><div class="sm" style="margin-top:2px">هوندا · أسود · رخصة موتوسيكل سارية</div></div>
+        <span class="plate">أ ب ج 1234</span>
+      </div>
+      <div class="ln" style="margin:12px 0"></div>
+      <div class="row sp"><div><div class="xs">رمز الرحلة</div><div class="xs">قوله للكابتن عند الركوب</div></div><div class="row" style="gap:6px;direction:ltr" id="codeBox"></div></div>
+    </div>
+    <div class="row" style="gap:8px;margin-top:12px">
+      <button class="act" id="callBtn"><svg><use href="#phone"/></svg>اتصال</button>
+      <button class="act" id="msgBtn"><svg><use href="#msg"/></svg>رسالة</button>
+      <button class="act" id="shareBtn"><svg><use href="#share"/></svg>مشاركة</button>
+    </div>
+    <button class="btn" style="margin-top:12px" id="arrivedBtn">الكابتن وصل — ابدأ الرحلة</button>
+  </div>
+</section>
+
+<!-- TRIP -->
+<section class="scr" id="s-trip">
+  <div class="mapwrap">
+    <svg class="mp" viewBox="40 60 220 270" preserveAspectRatio="xMidYMid slice"><use href="#map" width="300" height="400"/>
+      <path d="M120 310V150H200V105" fill="none" stroke="#000" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="tripPath" d="M120 310V150H200V105" fill="none" stroke="#FFC60A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <use href="#pk" x="106" y="296" width="28" height="28"/><use href="#ds" x="189" y="94" width="22" height="22"/>
+      <g id="tripDot"><circle r="13" fill="rgba(255,198,10,.2)"/><circle r="8" fill="#FFC60A" stroke="#0B0B0C" stroke-width="2.5"/></g>
+    </svg>
+  </div>
+  <button class="sosbtn" id="sosBtn2"><svg style="width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2"><use href="#sos"/></svg> طوارئ SOS</button>
+  <div class="top" style="position:relative;z-index:5;background:linear-gradient(180deg,rgba(11,11,12,.9),rgba(11,11,12,0))"></div>
+  <div style="flex:1"></div>
+  <div class="sheet">
+    <div class="hd"></div>
+    <div class="row sp"><div><h2 id="tripTitle">في الرحلة</h2><div class="sm" id="tripSub">باقي 8.4 كم · 18 دقيقة</div></div><div style="text-align:center"><div style="font-size:26px;font-weight:800;color:var(--y)" id="tripMin">18</div><div class="xs">دقيقة</div></div></div>
+    <div class="card" style="margin-top:14px">
+      <div class="row" style="padding:3px 0"><span class="dp"></span><span style="font-size:13.5px">ميدان التحرير، وسط البلد</span></div>
+      <div class="row" style="padding:3px 0"><span class="dd"></span><span style="font-size:13.5px" id="tripTo">محطة مترو المعادي</span></div>
+      <div class="ln" style="margin:8px 0"></div>
+      <div class="row sp" style="margin-top:2px"><span class="sm">أحمد <span class="plate" style="font-size:11px;margin-inline-start:8px">أ ب ج 1234</span></span><b id="tripFare">74 جنيه</b></div>
+    </div>
+    <button class="btn" style="margin-top:12px" id="endTrip">وصلنا — إنهاء الرحلة</button>
+  </div>
+</section>
+
+<!-- RATING -->
+<section class="scr" id="s-rate">
+  <div class="top" style="justify-content:center"><span class="chip y">الرحلة انتهت · الدفع كاش</span></div>
+  <div class="body" style="text-align:center;padding-top:14px">
+    <h2>قيّم رحلتك مع أحمد</h2>
+    <div class="stars" id="stars">
+      <svg data-v="1"><use href="#star"/></svg><svg data-v="2"><use href="#star"/></svg><svg data-v="3"><use href="#star"/></svg><svg data-v="4"><use href="#star"/></svg><svg data-v="5"><use href="#star"/></svg>
+    </div>
+    <div class="row" style="gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px" id="tags">
+      <span class="chip">محترم</span><span class="chip">قيادة آمنة</span><span class="chip">وفّر خوذة</span><span class="chip">خوذة نضيفة</span><span class="chip">في الميعاد</span>
+    </div>
+    <div class="fld" style="margin-top:18px;height:auto;padding:12px 14px"><input id="comment" placeholder="اكتب تعليق (اختياري)"></div>
+    <div class="card row sp" style="margin-top:18px;text-align:start"><span class="sm">الأجرة النهائية</span><div class="fare" style="font-size:30px" id="rateFare">74 <span style="font-size:16px">جنيه</span></div></div>
+  </div>
+  <div class="foot gap"><button class="btn" id="sendRate">إرسال</button><button class="btn o" id="skipRate" style="height:46px">تخطي</button></div>
+</section>
+
+<!-- PROFILE -->
+<section class="scr" id="s-profile">
+  <div class="top"><button class="ico" data-back><svg><use href="#back"/></svg></button><h2>حسابي</h2></div>
+  <div class="body">
+    <div class="card row" style="gap:14px">
+      <div class="av"><svg><use href="#pers"/></svg></div>
+      <div style="flex:1"><b style="font-size:16px">راكب تجريبي</b><div class="sm ltr" id="profPhone" style="text-align:start">+20 1X XXXX XXXX</div></div>
+      <span class="badge">موثّق</span>
+    </div>
+    <div class="pill-lbl">آخر الرحلات</div>
+    <div class="list" id="histList"></div>
+    <div class="pill-lbl">الإعدادات</div>
+    <div class="card" style="padding:2px 16px">
+      <div class="li" data-toast="هيتفعّل في النسخة الكاملة"><div class="ic2"><svg><use href="#shield"/></svg></div><div style="flex:1"><b>الأمان والطوارئ</b><span>أرقام الطوارئ ومشاركة الرحلة</span></div></div>
+      <div class="li" data-toast="هيتفعّل في النسخة الكاملة"><div class="ic2"><svg><use href="#helmet"/></svg></div><div style="flex:1"><b>خوذة ومعايير الكابتن</b><span>إزاي بنراجع المستندات</span></div></div>
+      <div class="li" data-toast="نسخة معاينة — البيانات تجريبية"><div class="ic2"><svg><use href="#time"/></svg></div><div style="flex:1"><b>عن النسخة</b><span>نسخة معاينة مجانية · بدون دفع</span></div></div>
+    </div>
+    <p class="xs" style="text-align:center;margin:18px 0 6px">نقزة — نسخة معاينة. الرحلات والأسعار والكباتن هنا تجريبية ومش حقيقية.</p>
+  </div>
+</section>
+
+<div class="ov" id="ov"></div>
+<div class="dlg" id="dlg"></div>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var API="https://script.google.com/macros/s/AKfycbwpUm5LfFyohMRfYw7gGiWC1KeOMo92HaGeJ4F5K-vSXcQLrEoG_YdwPZzt-AZVxwpXyA/exec";
+var state={phone:"",from:"ميدان التحرير، وسط البلد",dest:null,stars:0,tags:[],stack:[],rides:[]};
+try{state.rides=JSON.parse(localStorage.getItem("naqza_rides")||"[]")}catch(e){state.rides=[]}
+
+/* ---------- nav ---------- */
+
+/* ---------- real map: OpenStreetMap data via free OSM tiles (no API key) ---------- */
+var LM=null;
+function initMap(){
+  if(typeof L==="undefined"||!document.getElementById("lmap"))return;
+  if(LM){LM.invalidateSize();return}
+  var c=[30.0444,31.2357];
+  LM=L.map("lmap",{zoomControl:true,attributionControl:true}).setView(c,15);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap contributors"}).addTo(LM);
+  L.marker(c,{icon:L.divIcon({className:"",html:'<div class="pkdot"></div>',iconSize:[22,22],iconAnchor:[11,11]})}).addTo(LM);
+  [[30.0475,31.2395],[30.0412,31.2330],[30.0460,31.2310],[30.0425,31.2400]].forEach(function(p){
+    L.marker(p,{icon:L.divIcon({className:"",html:'<div class="capdot">\ud83c\udfcd\ufe0f</div>',iconSize:[30,30],iconAnchor:[15,15]})}).addTo(LM);
+  });
+}
+function show(id,push){
+  var cur=$(".scr.on");
+  if(cur&&cur.id===id)return;
+  if(cur){cur.classList.remove("on");if(push!==false)state.stack.push(cur.id)}
+  var el=document.getElementById(id);el.classList.add("on");
+  var b=$(".body",el);if(b)b.scrollTop=0;
+  if(id==="s-home")setTimeout(initMap,50);
+}
+function back(){
+  var prev=state.stack.pop();
+  if(prev){var cur=$(".scr.on");if(cur)cur.classList.remove("on");document.getElementById(prev).classList.add("on")}
+}
+$$("[data-back]").forEach(function(b){b.addEventListener("click",back)});
+
+/* ---------- toast / dialog ---------- */
+var toastT;
+function toast(msg){
+  var t=$("#toast");t.textContent=msg;t.classList.add("on");clearTimeout(toastT);
+  toastT=setTimeout(function(){t.classList.remove("on")},2400);
+}
+function dialog(html){
+  var ov=$("#ov"),d=$("#dlg");d.innerHTML=html;ov.classList.add("on");d.classList.add("on");
+}
+function closeDlg(){$("#ov").classList.remove("on");$("#dlg").classList.remove("on")}
+$("#ov").addEventListener("click",closeDlg);
+document.addEventListener("click",function(e){
+  var t=e.target.closest("[data-close]");if(t)closeDlg();
+  var d=e.target.closest("[data-toast]");if(d)toast(d.getAttribute("data-toast"));
+});
+
+/* ---------- splash ---------- */
+setTimeout(function(){
+  var seen=false;try{seen=localStorage.getItem("naqza_seen")==="1"}catch(e){}
+  show(seen?"s-home":"s-onb",false);
+},1700);
+
+/* ---------- onboarding ---------- */
+var onb=[
+  {t:"كباتن موثّقون.. وخوذة جاهزة",d:"مستندات كل كابتن بتتراجع قبل ما يشتغل، ومعاه خوذة ليك في كل رحلة.",ic:"shield"},
+  {t:"السعر قبل ما تطلب",d:"بتشوف تقدير الأجرة والمسافة والوقت قبل ما تأكد الطلب. مفيش مفاجآت بعد الرحلة.",ic:"cash"},
+  {t:"أمانك أولاً",d:"زر SOS في كل رحلة، رمز رحلة للركوب، ومشاركة رحلتك مع حد تثق فيه.",ic:"sos"}
+];
+var oi=0;
+function paintOnb(){
+  var o=onb[oi];
+  $("#onbT").textContent=o.t;$("#onbD").textContent=o.d;
+  $("#onbBody").querySelector("svg use").setAttribute("href","#"+o.ic);
+  $$("#onbDots i").forEach(function(d,i){d.classList.toggle("on",i===oi)});
+  $("#nextOnb").textContent=oi===onb.length-1?"ابدأ":"التالي";
+}
+function finishOnb(){try{localStorage.setItem("naqza_seen","1")}catch(e){};show("s-home")}
+$("#nextOnb").addEventListener("click",function(){if(oi<onb.length-1){oi++;paintOnb()}else finishOnb()});
+$("#skipOnb").addEventListener("click",finishOnb);
+
+/* ---------- login ---------- */
+var ph=$("#phone"),sendBtn=$("#sendOtp");
+ph.addEventListener("input",function(){
+  var v=ph.value.replace(/\D/g,"").slice(0,11);
+  var d=v.replace(/^0/,"").replace(/(\d{3})(\d{0,4})(\d{0,4})/,"$1 $2 $3").trim();
+  ph.value=v?("0"+d):"";
+  var ok=/^01[0125]\d{8}$/.test(v);
+  sendBtn.disabled=!ok;$("#phoneErr").style.display=(v.length>=11&&!ok)?"block":"none";
+});
+ph.addEventListener("focus",function(){if(!ph.value)ph.value="0"});
+sendBtn.addEventListener("click",function(){
+  state.phone=ph.value;
+  $("#otpTo").textContent="+20 "+state.phone.slice(1);
+  show("s-otp");startResend();$$("#otpBox input").forEach(function(i){i.value=""});$$("#otpBox input")[0].focus();
+  $("#confirmOtp").disabled=true;
+});
+$("#changeNum").addEventListener("click",back);
+
+/* ---------- otp ---------- */
+var otpIns=$$("#otpBox input");
+otpIns.forEach(function(inp,i){
+  inp.addEventListener("input",function(){
+    inp.value=inp.value.replace(/\D/g,"").slice(0,1);
+    inp.classList.toggle("f",!!inp.value);
+    if(inp.value&&i<5)otpIns[i+1].focus();
+    $("#confirmOtp").disabled=otpIns.every(function(x){return x.value.length===1});
+    if(!$("#confirmOtp").disabled){/* auto confirm feel */}
+  });
+  inp.addEventListener("keydown",function(e){if(e.key==="Backspace"&&!inp.value&&i>0){otpIns[i-1].focus();otpIns[i-1].value="";otpIns[i-1].classList.remove("f")}});
+});
+var resendT;
+function startResend(){
+  var n=30;clearInterval(resendT);
+  $("#resend").textContent="00:30";
+  resendT=setInterval(function(){n--;if(n<=0){clearInterval(resendT);$("#resend").textContent="00:00";return}
+    $("#resend").textContent="00:"+(n<10?"0":"")+n},1000);
+}
+$("#confirmOtp").addEventListener("click",function(){
+  $("#profPhone").textContent="+20 "+state.phone.slice(1);
+  show("s-home");toast("تم تسجيل الدخول");
+});
+
+/* ---------- destinations ---------- */
+var DESTS=[
+  {n:"محطة مترو المعادي",a:"المعادي · كورنيش النيل",km:8.4,min:18,fare:74},
+  {n:"الزمالك — شارع 26 يوليو",a:"الزمالك",km:6.1,min:14,fare:56},
+  {n:"المهندسين — جامعة الدول",a:"الجيزة · المهندسين",km:7.3,min:16,fare:65},
+  {n:"مدينة نصر — عباس العقاد",a:"مدينة نصر",km:11.2,min:24,fare:96},
+  {n:"مصر الجديدة — الحجاز",a:"مصر الجديدة",km:12.6,min:27,fare:107},
+  {n:"المقطم — الهضبة الوسطى",a:"المقطم",km:9.8,min:21,fare:84}
+];
+function renderDests(q){
+  var list=$("#destList");list.innerHTML="";
+  DESTS.filter(function(d){return !q||d.n.indexOf(q)>-1||d.a.indexOf(q)>-1}).forEach(function(d){
+    var el=document.createElement("div");el.className="li";
+    el.innerHTML='<div class="ic2"><svg><use href="#pin"/></svg></div><div style="flex:1"><b>'+d.n+'</b><span>'+d.a+' · '+d.km+' كم</span></div><div class="xs">'+d.fare+' ج</div>';
+    el.addEventListener("click",function(){state.dest=d;pickFare()});
+    list.appendChild(el);
+  });
+  if(!list.children.length)list.innerHTML='<p class="sm" style="padding:16px 0">مفيش نتايج. جرّب اسم تاني.</p>';
+}
+$("#pickDest").addEventListener("click",function(){renderDests("");$("#destSearch").value="";show("s-dest")});
+$("#destSearch").addEventListener("input",function(){renderDests(this.value.trim())});
+
+/* ---------- fare ---------- */
+function pickFare(){
+  var d=state.dest;
+  $("#fareMeta").textContent=d.km+" كم · "+d.min+" دقيقة";
+  $("#fareVal").innerHTML=d.fare+' <span style="font-size:20px">جنيه</span>';
+  show("s-fare");
+}
+$("#policyBtn").addEventListener("click",function(){
+  dialog('<h3 style="margin-bottom:10px">سياسة الإلغاء</h3><div class="gap"><p class="sm">إلغاء مجاني قبل ما الكابتن يوصل مكان الركوب.</p><p class="sm">بعد وصول الكابتن، الإلغاء المتكرر بيأثر على تقييم الحساب.</p><p class="sm">لو الكابتن اتأخر أكتر من 5 دقايق عن الوقت المتوقع، تقدر تلغي بدون أي أثر.</p></div><button class="btn" style="margin-top:16px" data-close>تمام</button>');
+});
+
+$("#femBtn").addEventListener("click",function(){
+  state.fem=!state.fem;var s=$("#femState");s.textContent=state.fem?"مفعّل":"لا";s.className=state.fem?"badge y":"badge";
+  toast(state.fem?"هيتعيّن لك كابتن بنت بس":"أي كابتن متاح");
+});
+/* ---------- request / search ---------- */
+var searchStart=0,searchT;
+$("#requestBtn").addEventListener("click",function(){
+  var d=state.dest;if(!d){toast("اختار وجهتك الأول");return}
+  try{fetch(API,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({a:"ride",phone:state.phone,from:state.from,to:d.n,fare:d.fare,pref:state.fem?"female":""})}).catch(function(){})}catch(e){}
+  $("#searchTo").textContent=d.n;$("#searchFare").textContent=d.fare+" جنيه";
+  show("s-search");searchStart=Date.now();clearInterval(searchT);
+  searchT=setInterval(function(){
+    var s=Math.floor((Date.now()-searchStart)/1000);
+    $("#searchTimer").textContent="00:"+(s<10?"0":"")+s;
+  },250);
+  setTimeout(function(){if($("#s-search").classList.contains("on"))foundCaptain()},6200);
+});
+$("#cancelSearch").addEventListener("click",function(){
+  clearInterval(searchT);show("s-home");toast("تم إلغاء الطلب");
+});
+
+/* ---------- captain ---------- */
+var etaT,capAnim;
+function foundCaptain(){
+  clearInterval(searchT);
+  var d=state.dest;
+  $("#tripTo").textContent=d.n;$("#tripFare").textContent=d.fare+" جنيه";
+  var code=String(Math.floor(1000+Math.random()*9000));
+  $("#codeBox").innerHTML=code.split("").map(function(c){return '<span style="width:30px;height:38px;border-radius:9px;background:var(--s3);display:grid;place-items:center;font-size:18px;font-weight:800;color:var(--y)">'+c+'</span>'}).join("");
+  $("#etaNum").textContent="3";$("#etaTxt").innerHTML='يوصل خلال <b style="color:var(--y)">3 دقايق</b>';
+  show("s-cap");
+  // animate captain dot along the approach path
+  var path=$("#capPath"),dot=$("#capDot"),len=path.getTotalLength(),t0=Date.now();
+  cancelAnimationFrame(capAnim);
+  (function step(){
+    var p=Math.min(1,(Date.now()-t0)/14000),pt=path.getPointAtLength(len*(1-p));
+    dot.setAttribute("transform","translate("+pt.x+","+pt.y+")");
+    if(p<1)capAnim=requestAnimationFrame(step);
+  })();
+    var n=3;clearInterval(etaT);
+  etaT=setInterval(function(){
+    n--;
+    if(n<=0){clearInterval(etaT);$("#etaNum").textContent="0";$("#etaTxt").innerHTML='<b style="color:var(--ok)">الكابتن وصل</b>';return}
+    $("#etaNum").textContent=n;$("#etaTxt").innerHTML='يوصل خلال <b style="color:var(--y)">'+n+' دقايق</b>';
+  },9000);
+}
+$("#arrivedBtn").addEventListener("click",startTrip);
+
+/* ---------- trip ---------- */
+var tripT,tripAnim;
+function startTrip(){
+  clearInterval(etaT);cancelAnimationFrame(capAnim);
+  var d=state.dest;
+  $("#tripTitle").textContent="في الرحلة";$("#tripSub").textContent="باقي "+d.km+" كم · "+d.min+" دقيقة";
+  $("#tripMin").textContent=d.min;
+  show("s-trip");
+  var path=$("#tripPath"),dot=$("#tripDot"),len=path.getTotalLength(),t0=Date.now(),DUR=34000;
+  cancelAnimationFrame(tripAnim);
+  (function step(){
+    var p=Math.min(1,(Date.now()-t0)/DUR),pt=path.getPointAtLength(len*p);
+    dot.setAttribute("transform","translate("+pt.x+","+pt.y+")");
+    if(p<1)tripAnim=requestAnimationFrame(step);
+  })();
+    var mins=d.min,left=d.min;clearInterval(tripT);
+  tripT=setInterval(function(){
+    left-=1;
+    if(left<0)left=0;
+    $("#tripMin").textContent=left;
+    var km=Math.max(0,Math.round(d.km*(left/mins)*10)/10);
+    $("#tripSub").textContent=left?"باقي "+km+" كم · "+left+" دقيقة":"وصلت وجهتك";
+    if(left===0){clearInterval(tripT);$("#tripTitle").textContent="وصلت وجهتك";$("#endTrip").textContent="قيّم الرحلة"}
+  },1900);
+}
+$("#endTrip").addEventListener("click",function(){
+  clearInterval(tripT);cancelAnimationFrame(tripAnim);
+  $("#rateFare").innerHTML=state.dest.fare+' <span style="font-size:16px">جنيه</span>';
+  state.stars=0;$$("#stars svg").forEach(function(s){s.classList.remove("on")});
+  $$("#tags .chip").forEach(function(c){c.classList.remove("on")});
+  show("s-rate");
+});
+
+/* ---------- rating ---------- */
+$$("#stars svg").forEach(function(s){
+  s.addEventListener("click",function(){
+    state.stars=+s.getAttribute("data-v");
+    $$("#stars svg").forEach(function(x){x.classList.toggle("on",+x.getAttribute("data-v")<=state.stars)});
+  });
+});
+$$("#tags .chip").forEach(function(c){
+  c.addEventListener("click",function(){
+    c.classList.toggle("on");
+    var i=state.tags.indexOf(c.textContent);
+    if(c.classList.contains("on")){if(i<0)state.tags.push(c.textContent)}else if(i>-1)state.tags.splice(i,1);
+  });
+});
+function saveRide(){
+  var d=state.dest;
+  state.rides.unshift({to:d.n,fare:d.fare,stars:state.stars,at:new Date().toLocaleDateString("ar-EG",{day:"numeric",month:"short"})});
+  state.rides=state.rides.slice(0,10);
+  try{localStorage.setItem("naqza_rides",JSON.stringify(state.rides))}catch(e){}
+}
+$("#sendRate").addEventListener("click",function(){saveRide();show("s-home");toast("شكراً! رحلتك اتسجلت");});
+$("#skipRate").addEventListener("click",function(){saveRide();show("s-home");});
+
+/* ---------- profile ---------- */
+function renderHist(){
+  var l=$("#histList");
+  if(!state.rides.length){l.innerHTML='<p class="sm" style="padding:12px 0">مفيش رحلات لسه. أول رحلة هتظهر هنا.</p>';return}
+  l.innerHTML="";
+  state.rides.forEach(function(r){
+    var el=document.createElement("div");el.className="li";
+    el.innerHTML='<div class="ic2"><svg><use href="#hist"/></svg></div><div style="flex:1"><b>'+r.to+'</b><span>'+r.at+' · كاش</span></div><div style="text-align:end"><b>'+r.fare+' ج</b><div class="xs">'+(r.stars?"★ "+r.stars:"—")+'</div></div>';
+    l.appendChild(el);
+  });
+}
+$("#toProfile").addEventListener("click",function(){renderHist();show("s-profile")});
+
+/* ---------- SOS ---------- */
+function sos(){
+  dialog('<h3 style="color:#ff8a8a">طوارئ SOS</h3><p class="sm" style="margin-top:6px">اختار الإجراء. في النسخة الكاملة ده بيبعت موقعك لفريق نقزة ولرقم طوارئ بتختاره.</p>'+
+  '<div class="gap" style="margin-top:14px">'+
+  '<a class="btn" style="background:var(--sos);color:#fff;text-decoration:none" href="tel:122">اتصال بالطوارئ 122</a>'+
+  '<button class="btn s" id="shareRide">مشاركة الرحلة مع حد تثق فيه</button>'+
+  '<button class="btn o" data-close>إلغاء</button></div>');
+  setTimeout(function(){var b=$("#shareRide");if(b)b.addEventListener("click",function(){closeDlg();toast("هيتبعت رابط الرحلة في النسخة الكاملة")})},0);
+}
+$("#sosBtn").addEventListener("click",sos);
+$("#sosBtn2").addEventListener("click",sos);
+
+/* ---------- captain actions ---------- */
+$("#callBtn").addEventListener("click",function(){toast("الاتصال بالكابتن هيتفعّل في النسخة الكاملة")});
+$("#msgBtn").addEventListener("click",function(){toast("الرسائل هتتفعّل في النسخة الكاملة")});
+$("#shareBtn").addEventListener("click",function(){
+  var txt="أنا في رحلة نقزة مع الكابتن أحمد — أ ب ج 1234";
+  if(navigator.share){navigator.share({title:"رحلة نقزة",text:txt}).catch(function(){})}
+  else toast("مشاركة الرحلة هتتفعّل في النسخة الكاملة");
+});
+/* ---------- preview hook (used only for screenshots) ---------- */
+var qs=new URLSearchParams(location.search),s=qs.get("screen");
+if(s){document.documentElement.classList.add("notrans")}
+if(s){
+  var map={login:"s-login",otp:"s-otp",home:"s-home",dest:"s-dest",fare:"s-fare",search:"s-search",cap:"s-cap",trip:"s-trip",rate:"s-rate",profile:"s-profile",onb:"s-onb"};
+  setTimeout(function(){
+    if(s==="dest"){renderDests("")}
+    if(s==="fare"||s==="search"||s==="cap"||s==="trip"||s==="rate"){state.dest=DESTS[0];if(s==="fare")pickFare();if(s==="search"){$("#searchTo").textContent=DESTS[0].n;searchStart=Date.now();setInterval(function(){var x=Math.floor((Date.now()-searchStart)/1000);$("#searchTimer").textContent="00:"+(x<10?"0":"")+x},250)}if(s==="cap"){$("#tripTo").textContent=DESTS[0].n;foundCaptain();$("#etaNum").textContent="3"}if(s==="trip"){$("#tripTo").textContent=DESTS[0].n;startTrip()}if(s==="rate"){$("#rateFare").innerHTML=DESTS[0].fare+' <span style="font-size:16px">جنيه</span>'}}
+    if(s==="profile"){state.rides=[{to:"محطة مترو المعادي",fare:74,stars:5,at:"30 نوفمبر"},{to:"الزمالك — شارع 26 يوليو",fare:56,stars:4,at:"28 نوفمبر"}];renderHist()}
+    if(map[s])show(map[s],false);
+  },1900);
+}
+
+})();
+
+</script>
+</body>
+</html>
